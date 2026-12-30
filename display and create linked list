@@ -1,0 +1,81 @@
+#include <stdio.h>
+#include<malloc.h>
+
+
+struct link_list
+{
+    int data;
+    struct link_list *next;
+};
+
+typedef struct link_list node;
+node *start;
+int num;
+
+void create(node *);
+void display(node *);
+/* function main */
+
+
+
+int main()
+{
+    int ch;
+    start = (node *)malloc(sizeof(node));
+    do{
+        printf("\nPress 1 for Create: ");
+        printf("\nPress 2 for Display: ");
+        printf("\n Enter your choice: ");
+        scanf("%d",&ch);
+       
+        switch(ch)
+        {
+            case 1:create(start);
+                  break;
+                 
+            case 2:
+                  printf("\n created list is as follows:\n");
+                display(start);
+                  break;
+            default:
+               
+                  ch = 0;
+        }
+    }
+    while(ch!=0);
+return 0;
+}
+void create(node *ptr)
+{
+    int ch;
+    num = 0;
+    do{
+        printf("\n input the values of the node : %d: ",(num+1));
+        scanf("%d", &ptr -> data);
+        printf("\n for continue press 1 ->: ");
+       
+        scanf("%d",&ch);
+        if(ch == 1)
+        {
+            ptr -> next = (node *) malloc(sizeof(node));
+        ptr = ptr -> next;
+        }
+        num++;
+       
+    }
+    while(ch==1);
+    ptr->next =NULL;
+    printf("\n total nodes = %d",num);
+}
+
+void display(node *ptr)
+{
+    while(ptr != NULL)
+    {
+        printf(" %d ", ptr->data);
+        ptr = ptr -> next;
+    }
+}
+
+
+
